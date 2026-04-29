@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECONDOMIZA - Auditoria Inteligente para Condomínios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ECONDOMIZA</h1>
+                        <p>Auditoria Inteligente</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="auditoria">
+                    <i class="fas fa-building"></i>
+                    <span>Auditoria</span>
+                </a>
+                <a href="#" class="nav-item" data-page="fornecedores">
+                    <i class="fas fa-users"></i>
+                    <span>Fornecedores</span>
+                </a>
+                <a href="#" class="nav-item" data-page="alertas">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Alertas</span>
+                </a>
+                <a href="#" class="nav-item" data-page="compras">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Compras</span>
+                </a>
+                <a href="#" class="nav-item" data-page="relatorios">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="#" class="nav-item" data-page="configuracoes">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <p class="user-name">João da Silva</p>
+                        <p class="user-role">Síndico</p>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sair
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="btn-menu" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-spacer"></div>
+                <div class="header-right">
+                    <span class="welcome-text">Bem-vindo, João</span>
+                </div>
+            </header>
+
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard-page">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p>Visão geral da auditoria do seu condomínio</p>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon economy">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="metric-content">
+                                <p class="metric-label">Economia Identificada</p>
+                                <p class="metric-value">R$ 12.450,00</p>
+                                <p class="metric-change positive">+15% este mês</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon alerts">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="metric-content">
+                                <p class="metric-label">Alertas Ativos</p>
+                                <p class="metric-value">8</p>
+                                <p class="metric-change">3 de alta prioridade</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon audits">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="metric-content">
+                                <p class="metric-label">Auditorias Realizadas</p>
+                                <p class="metric-value">24</p>
+                                <p class="metric-change">Este trimestre</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon suppliers">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="metric-content">
+                                <p class="metric-label">Fornecedores</p>
+                                <p class="metric-value">12</p>
+                                <p class="metric-change">Cadastrados</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Alertas Recentes</h2>
+                                <a href="#" class="link-more">Ver todos</a>
+                            </div>
+                            <div class="alerts-list">
+                                <div class="alert-item high">
+                                    <div class="alert-priority">Alta</div>
+                                    <div class="alert-content">
+                                        <p class="alert-title">Sobrepreço detectado</p>
+                                        <p class="alert-description">Fornecedor X com preço 25% acima do mercado</p>
+                                    </div>
+                                    <div class="alert-date">Hoje</div>
+                                </div>
+                                <div class="alert-item medium">
+                                    <div class="alert-priority">Média</div>
+                                    <div class="alert-content">
+                                        <p class="alert-title">Documentação incompleta</p>
+                                        <p class="alert-description">Fatura sem CNPJ do fornecedor</p>
+                                    </div>
+                                    <div class="alert-date">Ontem</div>
+                                </div>
+                                <div class="alert-item low">
+                                    <div class="alert-priority">Baixa</div>
+                                    <div class="alert-content">
+                                        <p class="alert-title">Conformidade pendente</p>
+                                        <p class="alert-description">Atualizar dados de contato do síndico</p>
+                                    </div>
+                                    <div class="alert-date">2 dias</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Status Geral</h2>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-item">
+                                    <span class="status-label">Documentação</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 72%"></div>
+                                    </div>
+                                    <span class="status-value">72%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Fornecedores Validados</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 91%"></div>
+                                    </div>
+                                    <span class="status-value">91%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auditoria Page -->
+                <div class="page" id="auditoria-page">
+                    <div class="page-header">
+                        <h1>Auditoria</h1>
+                        <p>Upload e análise de documentos com IA</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Upload de Documentos</h2>
+                        </div>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Arraste arquivos aqui ou clique para selecionar</p>
+                            <small>Formatos aceitos: PDF, JPG, PNG, DOC</small>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.png,.doc,.docx" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Auditorias Recentes</h2>
+                        </div>
+                        <div class="audits-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Documento</th>
+                                        <th>Data</th>
+                                        <th>Status</th>
+                                        <th>Economia</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Fatura_Fornecedor_A.pdf</td>
+                                        <td>22/04/2026</td>
+                                        <td><span class="badge analyzed">Analisado</span></td>
+                                        <td>R$ 1.250,00</td>
+                                        <td><button class="btn-small">Ver Detalhes</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Contrato_Limpeza.pdf</td>
+                                        <td>21/04/2026</td>
+                                        <td><span class="badge analyzed">Analisado</span></td>
+                                        <td>R$ 850,00</td>
+                                        <td><button class="btn-small">Ver Detalhes</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fatura_Energia.jpg</td>
+                                        <td>20/04/2026</td>
+                                        <td><span class="badge pending">Pendente</span></td>
+                                        <td>-</td>
+                                        <td><button class="btn-small">Analisar</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fornecedores Page -->
+                <div class="page" id="fornecedores-page">
+                    <div class="page-header">
+                        <h1>Fornecedores</h1>
+                        <p>Gestão e comparativo de fornecedores</p>
+                    </div>
+
+                    <div class="page-actions">
+                        <button class="btn-primary" id="addSupplierBtn">
+                            <i class="fas fa-plus"></i> Novo Fornecedor
+                        </button>
+                    </div>
+
+                    <div class="suppliers-grid">
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <h3>Fornecedor A</h3>
+                            </div>
+                            <div class="supplier-info">
+                                <p><strong>CNPJ:</strong> 12.345.678/0001-90</p>
+                                <p><strong>Categoria:</strong> Limpeza e Higiene</p>
+                                <p><strong>Contatos:</strong> (11) 98765-4321</p>
+                                <p><strong>Total Gasto:</strong> R$ 45.000,00</p>
+                            </div>
+                            <div class="supplier-actions">
+                                <button class="btn-small">Editar</button>
+                                <button class="btn-small danger">Remover</button>
+                            </div>
+                        </div>
+                    
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <h3>Fornecedor B</h3>
+                            </div>
+                            <div class="supplier-info">
+                                <p><strong>CNPJ:</strong> 98.765.432/0001-12</p>
+                                <p><strong>Categoria:</strong> Manutenção</p>
+                                <p><strong>Contatos:</strong> (11) 91234-5678</p>
+                                <p><strong>Total Gasto:</strong> R$ 32.500,00</p>
+                            </div>
+                            <div class="supplier-actions">
+                                <button class="btn-small">Editar</button>
+                                <button class="btn-small danger">Remover</button>
+                            </div>
+                        </div>
+                    
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <h3>Fornecedor C</h3>
+                            </div>
+                            <div class="supplier-info">
+                                <p><strong>CNPJ:</strong> 55.555.555/0001-55</p>
+                                <p><strong>Categoria:</strong> Segurança</p>
+                                <p><strong>Contatos:</strong> (11) 99999-9999</p>
+                                <p><strong>Total Gasto:</strong> R$ 28.000,00</p>
+                            </div>
+                            <div class="supplier-actions">
+                                <button class="btn-small">Editar</button>
+                                <button class="btn-small danger">Remover</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertas Page -->
+                <div class="page" id="alertas-page">
+                    <div class="page-header">
+                        <h1>Alertas</h1>
+                        <p>Central de alertas classificados por prioridade</p>
+                    </div>
+
+                    <div class="alerts-filter">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="alta">Alta</button>
+                        <button class="filter-btn" data-filter="media">Média</button>
+                        <button class="filter-btn" data-filter="baixa">Baixa</button>
+                    </div>
+
+                    <div class="alerts-container">
+                        <div class="alert-card high">
+                            <div class="alert-header">
+                                <div class="alert-title-section">
+                                    <span class="alert-priority-badge">ALTA</span>
+                                    <h3>Sobrepreço detectado em fornecedor</h3>
+                                </div>
+                                <span class="alert-date">22/04/2026</span>
+                            </div>
+                            <p class="alert-description">O fornecedor X está cobrando 25% acima do preço de mercado para o serviço de limpeza. Recomenda-se negociação ou busca de alternativas.</p>
+                            <div class="alert-actions">
+                                <button class="btn-small">Resolver</button>
+                                <button class="btn-small secondary">Mais Detalhes</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-card high">
+                            <div class="alert-header">
+                                <div class="alert-title-section">
+                                    <span class="alert-priority-badge">ALTA</span>
+                                    <h3>Irregularidade na documentação</h3>
+                                </div>
+                                <span class="alert-date">21/04/2026</span>
+                            </div>
+                            <p class="alert-description">Fatura sem CNPJ do fornecedor. Documento não pode ser processado até correção.</p>
+                            <div class="alert-actions">
+                                <button class="btn-small">Resolver</button>
+                                <button class="btn-small secondary">Mais Detalhes</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-card medium">
+                            <div class="alert-header">
+                                <div class="alert-title-section">
+                                    <span class="alert-priority-badge">MÉDIA</span>
+                                    <h3>Contrato vencido</h3>
+                                </div>
+                                <span class="alert-date">20/04/2026</span>
+                            </div>
+                            <p class="alert-description">Contrato com fornecedor Y vence em 5 dias. Recomenda-se renovação ou busca de alternativas.</p>
+                            <div class="alert-actions">
+                                <button class="btn-small">Resolver</button>
+                                <button class="btn-small secondary">Mais Detalhes</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-card low">
+                            <div class="alert-header">
+                                <div class="alert-title-section">
+                                    <span class="alert-priority-badge">BAIXA</span>
+                                    <h3>Conformidade pendente</h3>
+                                </div>
+                                <span class="alert-date">19/04/2026</span>
+                            </div>
+                            <p class="alert-description">Atualizar dados de contato do síndico no sistema. Informação desatualizada há 3 meses.</p>
+                            <div class="alert-actions">
+                                <button class="btn-small">Resolver</button>
+                                <button class="btn-small secondary">Mais Detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compras Page -->
+                <div class="page" id="compras-page">
+                    <div class="page-header">
+                        <h1>Compras</h1>
+                        <p>Histórico e comparativo de compras</p>
+                    </div>
+
+                    <div class="page-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-plus"></i> Registrar Compra
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Compras Recentes</h2>
+                        </div>
+                        <div class="purchases-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Fornecedor</th>
+                                        <th>Valor</th>
+                                        <th>Preço Mercado</th>
+                                        <th>Diferença</th>
+                                        <th>Data</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Serviço de Limpeza</td>
+                                        <td>Fornecedor A</td>
+                                        <td>R$ 2.500,00</td>
+                                        <td>R$ 2.000,00</td>
+                                        <td class="negative">+25% (R$ 500)</td>
+                                        <td>22/04/2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Manutenção Predial</td>
+                                        <td>Fornecedor B</td>
+                                        <td>R$ 1.800,00</td>
+                                        <td>R$ 1.800,00</td>
+                                        <td class="neutral">0%</td>
+                                        <td>21/04/2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Energia Elétrica</td>
+                                        <td>Concessionária</td>
+                                        <td>R$ 3.200,00</td>
+                                        <td>R$ 3.200,00</td>
+                                        <td class="neutral">0%</td>
+                                        <td>20/04/2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Segurança 24h</td>
+                                        <td>Fornecedor C</td>
+                                        <td>R$ 4.500,00</td>
+                                        <td>R$ 4.200,00</td>
+                                        <td class="negative">+7% (R$ 300)</td>
+                                        <td>19/04/2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relatórios Page -->
+                <div class="page" id="relatorios-page">
+                    <div class="page-header">
+                        <h1>Relatórios</h1>
+                        <p>Geração de relatórios de auditoria</p>
+                    </div>
+
+                    <div class="page-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-download"></i> Gerar Relatório
+                        </button>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h3>Relatório Trimestral</h3>
+                            <p>Janeiro - Março 2026</p>
+                            <div class="report-stats">
+                                <div class="stat">
+                                    <span class="stat-value">24</span>
+                                    <span class="stat-label">Auditorias</span>
+                                </div>
+                            </div>
+                            <button class="btn-small">Baixar</button>
+                        </div>
+                    
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h3>Relatório Mensal</h3>
+                            <p>Abril 2026</p>
+                            <div class="report-stats">
+                                <div class="stat">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">Auditorias</span>
+                                </div>
+                            </div>
+                            <button class="btn-small">Baixar</button>
+                        </div>
+                    
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h3>Relatório Anual</h3>
+                            <p>2025</p>
+                            <div class="report-stats">
+                                <div class="stat">
+                                    <span class="stat-value">96</span>
+                                    <span class="stat-label">Auditorias</span>
+                                </div>
+                            </div>
+                            <button class="btn-small">Baixar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações Page -->
+                <div class="page" id="configuracoes-page">
+                    <div class="page-header">
+                        <h1>Configurações</h1>
+                        <p>Gerenciamento de dados e preferências</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Dados do Condomínio</h2>
+                            </div>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Nome do Condomínio</label>
+                                    <input type="text" value="Condomínio Residencial Elegância" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>CNPJ</label>
+                                    <input type="text" value="12.345.678/0001-90" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Endereço</label>
+                                    <input type="text" value="Rua Principal, 123 - São Paulo, SP" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone</label>
+                                    <input type="text" value="(11) 3456-7890" class="form-input">
+                                </div>
+                                <button type="submit" class="btn-primary">Salvar Alterações</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Gerenciamento de Usuários</h2>
+                            </div>
+                            <div class="users-list">
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <p class="user-name">João da Silva</p>
+                                        <p class="user-email">joao@example.com</p>
+                                    </div>
+                                    <span class="user-role-badge">Síndico</span>
+                                </div>
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <p class="user-name">Maria Santos</p>
+                                        <p class="user-email">maria@example.com</p>
+                                    </div>
+                                    <span class="user-role-badge">Conselheiro</span>
+                                </div>
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <p class="user-name">Pedro Oliveira</p>
+                                        <p class="user-email">pedro@example.com</p>
+                                    </div>
+                                    <span class="user-role-badge">Morador</span>
+                                </div>
+                            </div>
+                            <button class="btn-primary">Adicionar Usuário</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="supplierModal">
+        <div class="modal-box">
+            <h2>Novo Fornecedor</h2>
+    
+            <input type="text" placeholder="Nome do fornecedor" class="modal-input">
+            <input type="text" placeholder="CNPJ" class="modal-input">
+            <input type="text" placeholder="Categoria" class="modal-input">
+            <input type="text" placeholder="Contato" class="modal-input">
+            <input type="text" placeholder="Total gasto" class="modal-input">
+    
+            <div class="modal-actions">
+                <button class="btn-primary" id="saveSupplierBtn">Registrar</button>
+                <button class="btn-cancel" onclick="closeModal('supplierModal')">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal-box">
+            <h2>Registrar Compra</h2>
+    
+            <input type="text" placeholder="Descrição" class="modal-input">
+            <input type="text" placeholder="Fornecedor" class="modal-input">
+            <input type="text" placeholder="Valor" class="modal-input">
+            <input type="text" placeholder="Preço mercado" class="modal-input">
+            <input type="date" class="modal-input">
+    
+            <div class="modal-actions">
+                <button class="btn-primary" id="savePurchaseBtn">Registrar</button>
+                <button class="btn-cancel" onclick="closeModal('purchaseModal')">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

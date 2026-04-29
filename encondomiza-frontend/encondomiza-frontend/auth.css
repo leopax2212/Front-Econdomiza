@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #235eb6, #6e6e6e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 900px;
+    height: 500px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.auth-left {
+    width: 50%;
+    background: #f9fafb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-left {
+    width: 50%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.logo-large {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+}
+
+.auth-right {
+    width: 50%;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-screen {
+    width: 100%;
+    display: none;
+}
+
+.form-screen.active {
+    display: block;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1f2937;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #f3f4f6;
+    border-radius: 25px;
+    padding: 12px 18px;
+    margin-bottom: 15px;
+}
+
+.input-group i {
+    color: #6b7280;
+    margin-right: 10px;
+}
+
+.input-group input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+}
+
+.btn-main {
+    width: 100%;
+    background: #235eb6;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-main:hover {
+    background: #194485;
+}
+
+.btn-back {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background: #e5e7eb;
+    cursor: pointer;
+}
+
+.link-text {
+    text-align: center;
+    margin-top: 15px;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.bottom-link {
+    margin-top: 40px;
+    text-align: center;
+    color: #235eb6;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .auth-card {
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+    }
+
+    .auth-left,
+    .auth-right {
+        width: 100%;
+    }
+
+    .auth-left {
+        padding: 30px;
+    }
+}
